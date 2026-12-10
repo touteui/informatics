@@ -5,12 +5,12 @@ using namespace std;
 
 int n;
 int available[26];
-string current;
+string cur;
 vector<string> result;
 
 void backtracking() {
-    if ((int) current.size() == n) {
-        result.push_back(current);
+    if ((int) cur.size() == n) {
+        result.push_back(cur);
         return;
     }
 
@@ -20,9 +20,9 @@ void backtracking() {
         }
 
         available[c]--;
-        current.push_back('a' + c);
+        cur.push_back('a' + c);
         backtracking();
-        current.pop_back(); 
+        cur.pop_back(); 
         available[c]++;
     }
 }
